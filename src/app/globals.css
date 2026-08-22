@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #fbf7f1;
+  --color-ivory-soft: #f6efe6;
+  --color-ink: #2a211c;
+  --color-ink-soft: #5c4f47;
+  --color-gold: #ab8752;
+  --color-gold-light: #e7d5b3;
+  --color-gold-dark: #8a6a3c;
+  --color-blush: #f2e2dd;
+  --color-rose: #c08a8a;
+  --color-terracotta: #b5493f;
+  --color-line: #e7ddce;
+}
+
+@theme inline {
+  --color-ivory: var(--color-ivory);
+  --color-ivory-soft: var(--color-ivory-soft);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-dark: var(--color-gold-dark);
+  --color-blush: var(--color-blush);
+  --color-rose: var(--color-rose);
+  --color-terracotta: var(--color-terracotta);
+  --color-line: var(--color-line);
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-poppins);
+  --animate-fade-up: fade-up 0.6s ease both;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(171, 135, 82, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(171, 135, 82, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(171, 135, 82, 0);
+  }
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-gold-light);
+  border-radius: 999px;
+}
