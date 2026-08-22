@@ -26,6 +26,7 @@ create table if not exists products (
   on_sale boolean not null default false,
   active boolean not null default true,
   in_stock boolean not null default true,
+  stock_quantity int,
   sizes jsonb not null default '[]',
   colors jsonb not null default '[]',
   images text[] not null default '{}',

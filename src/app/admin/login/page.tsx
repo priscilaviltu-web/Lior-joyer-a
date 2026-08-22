@@ -1,8 +1,9 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Gem, Loader2 } from "lucide-react";
+import { Gem, Loader2, ArrowLeft } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 import NotConfiguredNotice from "@/components/admin/NotConfiguredNotice";
@@ -46,6 +47,13 @@ function AdminLoginForm() {
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-4 py-16">
       <div className="w-full max-w-sm">
+        <Link
+          href="/"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-soft transition hover:text-gold-dark"
+        >
+          <ArrowLeft size={16} /> Volver a la tienda
+        </Link>
+
         <div className="mb-8 flex flex-col items-center text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blush text-gold-dark">
             <Gem size={22} />

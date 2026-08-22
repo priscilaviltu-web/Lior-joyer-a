@@ -88,6 +88,7 @@ export default function ProductsTable({
               <th className="px-4 py-3 font-medium">Producto</th>
               <th className="px-4 py-3 font-medium">Categoría</th>
               <th className="px-4 py-3 font-medium">Precio</th>
+              <th className="px-4 py-3 font-medium">Stock</th>
               <th className="px-4 py-3 font-medium">Estado</th>
               <th className="px-4 py-3 font-medium text-right">Acciones</th>
             </tr>
@@ -107,6 +108,17 @@ export default function ProductsTable({
                 </td>
                 <td className="px-4 py-3 capitalize text-ink-soft">{product.category}</td>
                 <td className="px-4 py-3 text-ink">{formatPrice(product.price)}</td>
+                <td className="px-4 py-3">
+                  {product.stock_quantity != null ? (
+                    <span className={product.stock_quantity === 0 ? "text-terracotta" : "text-ink"}>
+                      {product.stock_quantity} und.
+                    </span>
+                  ) : (
+                    <span className="text-ink-soft">
+                      {product.in_stock ? "Sin trackear" : "Agotado"}
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-3">
                   <button
                     onClick={() => toggleActive(product)}
@@ -140,7 +152,7 @@ export default function ProductsTable({
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-ink-soft">
+                <td colSpan={6} className="px-4 py-10 text-center text-ink-soft">
                   No hay productos que coincidan.
                 </td>
               </tr>

@@ -106,6 +106,9 @@ export default function ProductForm({
   const [onSale, setOnSale] = useState(product?.on_sale ?? false);
   const [active, setActive] = useState(product?.active ?? true);
   const [inStock, setInStock] = useState(product?.in_stock ?? true);
+  const [stockQuantity, setStockQuantity] = useState(
+    product?.stock_quantity != null ? String(product.stock_quantity) : ""
+  );
   const [sizes, setSizes] = useState<ProductOption[]>(product?.sizes ?? []);
   const [colors, setColors] = useState<ProductOption[]>(product?.colors ?? []);
   const [description, setDescription] = useState(product?.description ?? "");
@@ -113,6 +116,14 @@ export default function ProductForm({
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  function handleStockQuantityChange(value: string) {
+    setStockQuantity(value);
+    const n = Number(value);
+    if (value !== "" && !Number.isNaN(n)) {
+      setInStock(n > 0);
+    }
+  }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
@@ -165,6 +176,7 @@ export default function ProductForm({
         on_sale: onSale,
         active,
         in_stock: inStock,
+        stock_quantity: stockQuantity === "" ? null : Number(stockQuantity),
         sizes,
         colors,
         description: description || null,
@@ -297,6 +309,21 @@ export default function ProductForm({
             Hay stock
           </label>
         </div>
+
+        <Field label="Cantidad en stock (opcional — déjalo vacío si no llevas la cuenta exacta)">
+          <input
+            type="number"
+            min="0"
+            step="1"
+            value={stockQuantity}
+            onChange={(e) => handleStockQuantityChange(e.target.value)}
+            placeholder="Ej: 5"
+            className="input max-w-[140px]"
+          />
+          <span className="mt-1 block text-xs text-ink-soft">
+            Si pones 0, &quot;Hay stock&quot; se desmarca solo (y viceversa).
+          </span>
+        </Field>
 
         {error && <p className="text-sm text-terracotta">{error}</p>}
 

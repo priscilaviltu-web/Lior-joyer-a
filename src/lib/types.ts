@@ -23,6 +23,7 @@ export type Product = {
   on_sale: boolean;
   active: boolean;
   in_stock: boolean; // overall availability, independent of active/visible
+  stock_quantity: number | null; // unidades disponibles; null = no se trackea cantidad
   sizes: ProductOption[]; // selectable sizes, empty = talla única/regulable
   colors: ProductOption[]; // selectable colors, empty = un solo color
   images: string[];
