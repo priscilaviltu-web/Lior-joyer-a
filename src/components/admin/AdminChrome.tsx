@@ -10,10 +10,10 @@ export default function AdminChrome({ children }: { children: React.ReactNode })
   if (isLogin) return <>{children}</>;
 
   return (
-    <div className="flex min-h-screen bg-ivory">
+    <div className="flex min-h-screen flex-col bg-ivory lg:flex-row">
       <AdminSidebar />
-      <div className="flex-1 overflow-x-hidden">
-        <div className="mx-auto max-w-5xl px-6 py-8 sm:px-10">{children}</div>
+      <div className="min-w-0 flex-1">
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</div>
       </div>
     </div>
   );

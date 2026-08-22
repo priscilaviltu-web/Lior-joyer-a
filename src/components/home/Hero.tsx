@@ -29,7 +29,7 @@ export default function Hero({ settings }: { settings: SiteSettings }) {
           style={{ animationDelay: "240ms" }}
         >
           <Link
-            href="/categoria/anillos"
+            href="#categorias"
             className="rounded-full bg-ink px-7 py-3 text-sm font-semibold text-ivory shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
           >
             Ver colección

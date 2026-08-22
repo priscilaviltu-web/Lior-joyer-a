@@ -10,8 +10,16 @@ export async function updateSession(request: NextRequest) {
   const isLoginRoute = request.nextUrl.pathname === "/admin/login";
 
   if (!isSupabaseConfigured) {
-    // No hay Supabase configurado todavía: deja pasar el sitio público,
-    // pero el panel de administración avisará que falta configuración.
+    // Sin Supabase no existe ninguna sesión posible: nunca dejamos pasar
+    // directo al panel. Todo /admin/* que no sea /admin/login se manda a
+    // la pantalla de login, que a su vez explica que falta configurar
+    // Supabase en lugar de mostrar el formulario.
+    if (isAdminRoute && !isLoginRoute) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.searchParams.set("next", request.nextUrl.pathname);
+      return NextResponse.redirect(url);
+    }
     return response;
   }
 

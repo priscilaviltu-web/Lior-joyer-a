@@ -72,44 +72,35 @@ export default function Header({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
 
-      <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 md:hidden ${
-          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-      >
-        <div
-          className="absolute inset-0 bg-black/40"
-          onClick={() => setMobileOpen(false)}
-        />
-        <div
-          className={`absolute right-0 top-0 flex h-full w-72 flex-col gap-1 bg-ivory p-6 shadow-2xl transition-transform duration-300 ${
-            mobileOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="mb-6 flex items-center justify-between">
-            <span className="font-display text-xl">{settings.brand_name || "Lior"}</span>
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blush"
-              aria-label="Cerrar menú"
-            >
-              <X size={20} />
-            </button>
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
+          <div className="absolute right-0 top-0 flex h-full w-72 max-w-[85vw] flex-col gap-1 bg-ivory p-6 shadow-2xl">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="font-display text-xl">{settings.brand_name || "Lior"}</span>
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blush"
+                aria-label="Cerrar menú"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-lg px-3 py-3 text-base transition hover:bg-blush ${
+                  link.label === "Summer Sale" ? "font-semibold text-terracotta" : "text-ink"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`rounded-lg px-3 py-3 text-base transition hover:bg-blush ${
-                link.label === "Summer Sale" ? "font-semibold text-terracotta" : "text-ink"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
         </div>
-      </div>
+      )}
     </header>
   );
 }

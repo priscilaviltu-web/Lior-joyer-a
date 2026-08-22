@@ -11,7 +11,7 @@ const ICONS: Record<string, typeof Gem> = {
 
 export default function CategoryTiles({ categories }: { categories: Category[] }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <section id="categorias" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
       <div className="mb-8 flex items-end justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark">
