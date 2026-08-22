@@ -3,11 +3,88 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Loader2, Trash2, Upload } from "lucide-react";
-import type { Category, Product } from "@/lib/types";
+import { Loader2, Trash2, Upload, Plus, Eye, EyeOff } from "lucide-react";
+import type { Category, Product, ProductOption } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/slug";
 import { useToast } from "@/components/ui/Toast";
+
+function OptionListEditor({
+  label,
+  placeholder,
+  options,
+  onChange,
+}: {
+  label: string;
+  placeholder: string;
+  options: ProductOption[];
+  onChange: (options: ProductOption[]) => void;
+}) {
+  const [draft, setDraft] = useState("");
+
+  function addOption() {
+    const value = draft.trim();
+    if (!value || options.some((o) => o.label.toLowerCase() === value.toLowerCase())) return;
+    onChange([...options, { label: value, in_stock: true }]);
+    setDraft("");
+  }
+
+  return (
+    <div>
+      <p className="mb-1.5 text-sm font-medium text-ink">{label}</p>
+      <div className="mb-2 flex flex-wrap gap-2">
+        {options.map((opt, i) => (
+          <span
+            key={opt.label}
+            className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs"
+          >
+            {opt.label}
+            <button
+              type="button"
+              onClick={() =>
+                onChange(
+                  options.map((o, idx) => (idx === i ? { ...o, in_stock: !o.in_stock } : o))
+                )
+              }
+              className={opt.in_stock ? "text-green-600" : "text-neutral-400"}
+              title={opt.in_stock ? "En stock (click para marcar agotado)" : "Agotado (click para reactivar)"}
+            >
+              {opt.in_stock ? <Eye size={12} /> : <EyeOff size={12} />}
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange(options.filter((_, idx) => idx !== i))}
+              className="text-terracotta"
+            >
+              <Trash2 size={11} />
+            </button>
+          </span>
+        ))}
+      </div>
+      <div className="flex gap-2">
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addOption();
+            }
+          }}
+          placeholder={placeholder}
+          className="input flex-1"
+        />
+        <button
+          type="button"
+          onClick={addOption}
+          className="flex items-center gap-1 rounded-full border border-line px-3 py-2 text-xs font-semibold text-ink hover:bg-blush"
+        >
+          <Plus size={13} /> Agregar
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function ProductForm({
   product,
@@ -28,6 +105,9 @@ export default function ProductForm({
   const [type, setType] = useState(product?.type ?? "");
   const [onSale, setOnSale] = useState(product?.on_sale ?? false);
   const [active, setActive] = useState(product?.active ?? true);
+  const [inStock, setInStock] = useState(product?.in_stock ?? true);
+  const [sizes, setSizes] = useState<ProductOption[]>(product?.sizes ?? []);
+  const [colors, setColors] = useState<ProductOption[]>(product?.colors ?? []);
   const [description, setDescription] = useState(product?.description ?? "");
   const [images, setImages] = useState<string[]>(product?.images ?? []);
   const [uploading, setUploading] = useState(false);
@@ -84,6 +164,9 @@ export default function ProductForm({
         type: type || null,
         on_sale: onSale,
         active,
+        in_stock: inStock,
+        sizes,
+        colors,
         description: description || null,
         images,
       };
@@ -154,7 +237,7 @@ export default function ProductForm({
               className="input"
             />
           </Field>
-          <Field label="Talla / nota (opcional)">
+          <Field label="Nota de talla en texto (opcional, solo informativa)">
             <input
               value={sizeNote}
               onChange={(e) => setSizeNote(e.target.value)}
@@ -163,6 +246,20 @@ export default function ProductForm({
             />
           </Field>
         </div>
+
+        <OptionListEditor
+          label="Tallas seleccionables (deja vacío si es talla única / regulable)"
+          placeholder="Ej: Talla 8"
+          options={sizes}
+          onChange={setSizes}
+        />
+
+        <OptionListEditor
+          label="Colores seleccionables (deja vacío si solo tiene un color)"
+          placeholder="Ej: Dorado"
+          options={colors}
+          onChange={setColors}
+        />
 
         <Field label="Tipo (para filtros, opcional)">
           <input
@@ -190,6 +287,14 @@ export default function ProductForm({
           <label className="flex items-center gap-2 text-sm text-ink">
             <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />
             Visible en la tienda
+          </label>
+          <label className="flex items-center gap-2 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={inStock}
+              onChange={(e) => setInStock(e.target.checked)}
+            />
+            Hay stock
           </label>
         </div>
 

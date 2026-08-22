@@ -25,6 +25,9 @@ create table if not exists products (
   type text,
   on_sale boolean not null default false,
   active boolean not null default true,
+  in_stock boolean not null default true,
+  sizes jsonb not null default '[]',
+  colors jsonb not null default '[]',
   images text[] not null default '{}',
   sort_order int not null default 0,
   created_at timestamptz not null default now(),
@@ -53,6 +56,7 @@ create table if not exists site_settings (
   badges text[] not null default '{}',
   mp_surcharge_percent numeric(5, 2) not null default 5.00,
   hero_image text,
+  logo_url text,
   warehouse_address text not null default '',
   constraint single_row check (id = 1)
 );

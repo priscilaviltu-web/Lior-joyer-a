@@ -44,6 +44,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 0
   },
@@ -59,6 +71,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 1
   },
@@ -74,6 +89,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 2
   },
@@ -89,6 +107,14 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [
+      {
+        "label": "Talla 9",
+        "in_stock": true
+      }
+    ],
+    "colors": [],
     "images": [],
     "sort_order": 3
   },
@@ -104,6 +130,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 4
   },
@@ -119,6 +157,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 5
   },
@@ -134,6 +184,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 6
   },
@@ -149,6 +202,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 7
   },
@@ -164,6 +220,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 8
   },
@@ -179,6 +247,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 9
   },
@@ -194,6 +274,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 10
   },
@@ -209,6 +301,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 11
   },
@@ -224,6 +328,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 12
   },
@@ -239,6 +355,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 13
   },
@@ -254,6 +382,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 14
   },
@@ -269,6 +409,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 15
   },
@@ -284,6 +436,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 16
   },
@@ -299,6 +454,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 17
   },
@@ -314,6 +472,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 18
   },
@@ -329,6 +490,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 19
   },
@@ -344,6 +517,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 20
   },
@@ -359,6 +535,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 21
   },
@@ -374,6 +553,23 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [
+      {
+        "label": "Talla 8",
+        "in_stock": true
+      }
+    ],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 22
   },
@@ -389,6 +585,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 23
   },
@@ -404,6 +603,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 24
   },
@@ -419,6 +621,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 25
   },
@@ -434,6 +639,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 26
   },
@@ -449,6 +657,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 27
   },
@@ -464,6 +675,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 28
   },
@@ -479,6 +693,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 29
   },
@@ -494,6 +711,14 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [
+      {
+        "label": "Talla 8",
+        "in_stock": true
+      }
+    ],
+    "colors": [],
     "images": [],
     "sort_order": 30
   },
@@ -509,6 +734,14 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [
+      {
+        "label": "Talla 8",
+        "in_stock": true
+      }
+    ],
+    "colors": [],
     "images": [],
     "sort_order": 31
   },
@@ -524,6 +757,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 32
   },
@@ -539,6 +775,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 33
   },
@@ -554,6 +793,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 34
   },
@@ -569,6 +811,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 35
   },
@@ -584,6 +829,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 36
   },
@@ -599,6 +847,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 37
   },
@@ -614,6 +865,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 38
   },
@@ -629,6 +883,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 39
   },
@@ -644,6 +901,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 40
   },
@@ -659,6 +919,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 41
   },
@@ -674,6 +937,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 42
   },
@@ -689,6 +955,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 43
   },
@@ -704,6 +973,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 44
   },
@@ -719,6 +991,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 45
   },
@@ -734,6 +1009,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 46
   },
@@ -749,6 +1027,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 47
   },
@@ -764,6 +1045,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 48
   },
@@ -779,6 +1063,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 49
   },
@@ -794,6 +1081,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 50
   },
@@ -809,6 +1099,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 51
   },
@@ -824,6 +1117,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 52
   },
@@ -839,6 +1135,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 53
   },
@@ -854,6 +1153,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 54
   },
@@ -869,6 +1171,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 55
   },
@@ -884,6 +1189,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 56
   },
@@ -899,6 +1207,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 57
   },
@@ -914,6 +1225,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 58
   },
@@ -929,6 +1243,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 59
   },
@@ -944,6 +1261,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 60
   },
@@ -959,6 +1279,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Dorado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 61
   },
@@ -974,6 +1306,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 62
   },
@@ -989,6 +1324,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 63
   },
@@ -1004,6 +1342,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 64
   },
@@ -1019,6 +1360,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 65
   },
@@ -1034,6 +1378,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 66
   },
@@ -1049,6 +1396,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 67
   },
@@ -1064,6 +1414,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 68
   },
@@ -1079,6 +1432,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 69
   },
@@ -1094,6 +1450,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 70
   },
@@ -1109,6 +1468,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 71
   },
@@ -1124,6 +1486,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 72
   },
@@ -1139,6 +1504,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 73
   },
@@ -1154,6 +1522,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 74
   },
@@ -1169,6 +1540,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 75
   },
@@ -1184,6 +1558,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 76
   },
@@ -1199,6 +1576,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 77
   },
@@ -1214,6 +1594,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 78
   },
@@ -1229,6 +1612,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 79
   },
@@ -1244,6 +1630,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 80
   },
@@ -1259,6 +1648,18 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Dorado",
+        "in_stock": true
+      },
+      {
+        "label": "Plateado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 81
   },
@@ -1274,6 +1675,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 82
   },
@@ -1289,6 +1693,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 83
   },
@@ -1304,6 +1711,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 84
   },
@@ -1319,6 +1729,9 @@ export const seedProducts: Product[] = [
     "type": null,
     "on_sale": false,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 85
   },
@@ -1334,6 +1747,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 86
   },
@@ -1349,6 +1765,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 87
   },
@@ -1364,6 +1783,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 88
   },
@@ -1379,6 +1801,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 89
   },
@@ -1394,6 +1819,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 90
   },
@@ -1409,6 +1837,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 91
   },
@@ -1424,6 +1855,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 92
   },
@@ -1439,6 +1873,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 93
   },
@@ -1454,6 +1891,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 94
   },
@@ -1469,6 +1909,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 95
   },
@@ -1484,6 +1927,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 96
   },
@@ -1499,6 +1945,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 97
   },
@@ -1514,6 +1963,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 98
   },
@@ -1529,6 +1981,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 99
   },
@@ -1544,6 +1999,18 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": false,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [
+      {
+        "label": "Plateado",
+        "in_stock": true
+      },
+      {
+        "label": "Rosado",
+        "in_stock": true
+      }
+    ],
     "images": [],
     "sort_order": 100
   },
@@ -1559,6 +2026,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 101
   },
@@ -1574,6 +2044,9 @@ export const seedProducts: Product[] = [
     "type": "aretes",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 102
   },
@@ -1589,6 +2062,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 103
   },
@@ -1604,6 +2080,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 104
   },
@@ -1619,6 +2098,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 105
   },
@@ -1634,6 +2116,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 106
   },
@@ -1649,6 +2134,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 107
   },
@@ -1664,6 +2152,9 @@ export const seedProducts: Product[] = [
     "type": "collar",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 108
   },
@@ -1679,6 +2170,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 109
   },
@@ -1694,6 +2188,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 110
   },
@@ -1709,6 +2206,9 @@ export const seedProducts: Product[] = [
     "type": "set",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 111
   },
@@ -1724,6 +2224,9 @@ export const seedProducts: Product[] = [
     "type": "pulsera",
     "on_sale": true,
     "active": true,
+    "in_stock": true,
+    "sizes": [],
+    "colors": [],
     "images": [],
     "sort_order": 112
   }
@@ -1756,6 +2259,44 @@ export const seedFaqs: Faq[] = [
   }
 ];
 
+export const seedShippingZones: ShippingZone[] = [
+  {
+    "id": "zone-1",
+    "name": "Recojo en el almacén (San Isidro)",
+    "price": 0,
+    "sort_order": 0,
+    "active": true
+  },
+  {
+    "id": "zone-2",
+    "name": "San Isidro, Miraflores, San Borja, Surquillo, Lince, Jesús María, Magdalena, Pueblo Libre",
+    "price": 8,
+    "sort_order": 1,
+    "active": true
+  },
+  {
+    "id": "zone-3",
+    "name": "Surco, La Molina, San Miguel, Barranco, Chorrillos",
+    "price": 12,
+    "sort_order": 2,
+    "active": true
+  },
+  {
+    "id": "zone-4",
+    "name": "Cercado de Lima, Breña, La Victoria, Rímac, San Luis, El Agustino",
+    "price": 15,
+    "sort_order": 3,
+    "active": true
+  },
+  {
+    "id": "zone-5",
+    "name": "Callao, Lima Norte, Lima Sur, Lima Este (zonas más alejadas)",
+    "price": 20,
+    "sort_order": 4,
+    "active": true
+  }
+];
+
 export const seedSiteSettings: SiteSettings = {
   "brand_name": "Lior",
   "tagline": "Brilla siempre, sin perder tu estilo",
@@ -1771,43 +2312,6 @@ export const seedSiteSettings: SiteSettings = {
   ],
   "mp_surcharge_percent": 5,
   "hero_image": null,
+  "logo_url": null,
   "warehouse_address": "Alberto del Campo 452, San Isidro, Lima"
 };
-
-export const seedShippingZones: ShippingZone[] = [
-  {
-    id: "zone-1",
-    name: "Recojo en el almacén (San Isidro)",
-    price: 0,
-    sort_order: 0,
-    active: true,
-  },
-  {
-    id: "zone-2",
-    name: "San Isidro, Miraflores, San Borja, Surquillo, Lince, Jesús María, Magdalena, Pueblo Libre",
-    price: 8,
-    sort_order: 1,
-    active: true,
-  },
-  {
-    id: "zone-3",
-    name: "Surco, La Molina, San Miguel, Barranco, Chorrillos",
-    price: 12,
-    sort_order: 2,
-    active: true,
-  },
-  {
-    id: "zone-4",
-    name: "Cercado de Lima, Breña, La Victoria, Rímac, San Luis, El Agustino",
-    price: 15,
-    sort_order: 3,
-    active: true,
-  },
-  {
-    id: "zone-5",
-    name: "Callao, Lima Norte, Lima Sur, Lima Este (zonas más alejadas)",
-    price: 20,
-    sort_order: 4,
-    active: true,
-  },
-];

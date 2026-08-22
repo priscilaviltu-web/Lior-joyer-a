@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import Image from "next/image";
+import { Loader2, Upload, Trash2 } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
+import { slugify } from "@/lib/slug";
 import { useToast } from "@/components/ui/Toast";
 
 export default function SettingsForm({ settings }: { settings: SiteSettings }) {
@@ -12,10 +14,33 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
   const showToast = useToast();
   const [form, setForm] = useState(settings);
   const [saving, setSaving] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function update<K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) {
     setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  async function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingLogo(true);
+    setError(null);
+    try {
+      const supabase = createClient();
+      const path = `branding/${Date.now()}-${slugify(file.name)}`;
+      const { error: uploadError } = await supabase.storage
+        .from("products")
+        .upload(path, file, { upsert: false });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("products").getPublicUrl(path);
+      update("logo_url", data.publicUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No se pudo subir el logo.");
+    } finally {
+      setUploadingLogo(false);
+      e.target.value = "";
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -40,6 +65,44 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex max-w-2xl flex-col gap-4">
+      <Field label="Logo">
+        <div className="flex items-center gap-4">
+          {form.logo_url ? (
+            <div className="relative h-16 w-16 overflow-hidden rounded-full border border-line">
+              <Image src={form.logo_url} alt="Logo" fill className="object-cover" />
+            </div>
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-line text-xs text-ink-soft">
+              Sin logo
+            </div>
+          )}
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-blush">
+            {uploadingLogo ? (
+              <Loader2 size={13} className="animate-spin" />
+            ) : (
+              <Upload size={13} />
+            )}
+            Subir logo
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleLogoUpload}
+              disabled={uploadingLogo}
+            />
+          </label>
+          {form.logo_url && (
+            <button
+              type="button"
+              onClick={() => update("logo_url", null)}
+              className="flex items-center gap-1 text-xs text-terracotta hover:underline"
+            >
+              <Trash2 size={12} /> Quitar
+            </button>
+          )}
+        </div>
+      </Field>
+
       <Field label="Nombre de la marca">
         <input
           value={form.brand_name}

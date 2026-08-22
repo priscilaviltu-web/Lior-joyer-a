@@ -18,6 +18,8 @@ export default function ProductCard({
 }) {
   const addItem = useCartStore((s) => s.addItem);
   const showToast = useToast();
+  const needsOptions = product.sizes.length > 0 || product.colors.length > 0;
+  const outOfStock = !product.in_stock;
 
   function handleAdd(e: React.MouseEvent) {
     e.preventDefault();
@@ -38,12 +40,22 @@ export default function ProductCard({
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gold-light/40"
     >
       <div className="relative overflow-hidden">
-        <ProductImage src={product.images[0]} name={product.name} className="aspect-square w-full" />
+        <ProductImage
+          src={product.images[0]}
+          name={product.name}
+          className={`aspect-square w-full ${outOfStock ? "opacity-60 grayscale-[30%]" : ""}`}
+        />
 
-        {product.on_sale && (
-          <span className="absolute left-3 top-3 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow">
-            Sale
+        {outOfStock ? (
+          <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow">
+            Agotado
           </span>
+        ) : (
+          product.on_sale && (
+            <span className="absolute left-3 top-3 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow">
+              Sale
+            </span>
+          )
         )}
 
         {product.images.length > 1 && (
@@ -52,30 +64,38 @@ export default function ProductCard({
           </span>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 flex translate-y-full gap-2 bg-gradient-to-t from-black/50 to-transparent p-3 transition-transform duration-300 group-hover:translate-y-0">
-          <button
-            onClick={handleAdd}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow transition hover:bg-gold-light active:scale-95"
-          >
-            <ShoppingBag size={14} /> Agregar
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              window.open(
-                buildWhatsAppLink(whatsapp, productOrderMessage(product.name, product.price)),
-                "_blank",
-                "noopener,noreferrer"
-              );
-            }}
-            className="flex items-center justify-center rounded-full bg-[#25D366] p-2 text-white shadow transition hover:brightness-105 active:scale-95"
-            aria-label={`Pedir ${product.name} por WhatsApp`}
-          >
-            <MessageCircle size={16} />
-          </button>
-        </div>
+        {!outOfStock && (
+          <div className="absolute inset-x-0 bottom-0 flex translate-y-full gap-2 bg-gradient-to-t from-black/50 to-transparent p-3 transition-transform duration-300 group-hover:translate-y-0">
+            {needsOptions ? (
+              <span className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow">
+                Ver opciones
+              </span>
+            ) : (
+              <button
+                onClick={handleAdd}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow transition hover:bg-gold-light active:scale-95"
+              >
+                <ShoppingBag size={14} /> Agregar
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(
+                  buildWhatsAppLink(whatsapp, productOrderMessage(product.name, product.price)),
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              }}
+              className="flex items-center justify-center rounded-full bg-[#25D366] p-2 text-white shadow transition hover:brightness-105 active:scale-95"
+              aria-label={`Pedir ${product.name} por WhatsApp`}
+            >
+              <MessageCircle size={16} />
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-3.5">

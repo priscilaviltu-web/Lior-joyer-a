@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
@@ -25,7 +26,16 @@ export default function Header({ settings }: { settings: SiteSettings }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-2xl tracking-wide text-ink">
+        <Link href="/" className="flex items-center gap-2 font-display text-2xl tracking-wide text-ink">
+          {settings.logo_url ? (
+            <Image
+              src={settings.logo_url}
+              alt={settings.brand_name || "Lior"}
+              width={40}
+              height={40}
+              className="h-9 w-9 rounded-full object-cover"
+            />
+          ) : null}
           {settings.brand_name || "Lior"}
         </Link>
 

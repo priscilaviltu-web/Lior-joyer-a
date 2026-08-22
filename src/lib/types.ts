@@ -5,6 +5,11 @@ export type Category = {
   sort_order: number;
 };
 
+export type ProductOption = {
+  label: string; // e.g. "Dorado", "Talla 8"
+  in_stock: boolean;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -17,6 +22,9 @@ export type Product = {
   type: string | null; // subtype, used mainly in summer-sale (pulsera/aretes/collar/set)
   on_sale: boolean;
   active: boolean;
+  in_stock: boolean; // overall availability, independent of active/visible
+  sizes: ProductOption[]; // selectable sizes, empty = talla única/regulable
+  colors: ProductOption[]; // selectable colors, empty = un solo color
   images: string[];
   sort_order: number;
 };
@@ -47,7 +55,17 @@ export type SiteSettings = {
   badges: string[];
   mp_surcharge_percent: number;
   hero_image: string | null;
+  logo_url: string | null;
   warehouse_address: string;
+};
+
+export type DeliveryAddress = {
+  street: string; // Calle / Avenida
+  number: string; // Número
+  unit: string; // Interior / Depto. (opcional)
+  district: string; // Distrito
+  city: string; // Ciudad
+  region: string; // Departamento
 };
 
 export type CartItem = {

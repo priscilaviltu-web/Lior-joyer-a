@@ -1,12 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { X, Minus, Plus, Trash2, MessageCircle, CreditCard, Loader2, MapPin } from "lucide-react";
+import {
+  X,
+  Minus,
+  Plus,
+  Trash2,
+  MessageCircle,
+  CreditCard,
+  Loader2,
+  MapPin,
+} from "lucide-react";
 import { useCartStore, cartSubtotal } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 import { buildWhatsAppLink, cartOrderMessage } from "@/lib/whatsapp";
+import { emptyAddress, isLimaAddress, isAddressComplete, formatAddress } from "@/lib/address";
 import ProductImage from "@/components/product/ProductImage";
-import type { ShippingZone } from "@/lib/types";
+import type { ShippingZone, DeliveryAddress } from "@/lib/types";
 
 export default function CartDrawer({
   whatsapp,
@@ -23,21 +33,28 @@ export default function CartDrawer({
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState<DeliveryAddress>(emptyAddress);
   const [zoneId, setZoneId] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  function updateField<K extends keyof DeliveryAddress>(key: K, value: DeliveryAddress[K]) {
+    setAddress((a) => ({ ...a, [key]: value }));
+  }
 
   const subtotal = cartSubtotal(items);
   const zone = useMemo(() => shippingZones.find((z) => z.id === zoneId), [shippingZones, zoneId]);
   const shipping = zone?.price ?? 0;
   const total = subtotal + shipping;
-  const canCheckout = Boolean(zoneId) && address.trim().length > 3;
+  const withinLima = isLimaAddress(address);
+  const addressComplete = isAddressComplete(address);
+  const canCheckout = withinLima && Boolean(zoneId) && addressComplete;
+  const formattedAddress = formatAddress(address);
 
   async function handleMercadoPago() {
     setError(null);
     if (!canCheckout) {
-      setError("Elige tu zona de entrega y escribe tu dirección para continuar.");
+      setError("Completa tu dirección y elige tu zona de entrega para continuar.");
       return;
     }
     setLoading(true);
@@ -56,7 +73,7 @@ export default function CartDrawer({
           })),
           customerName: name,
           customerPhone: phone,
-          deliveryAddress: address,
+          deliveryAddress: formattedAddress,
           shippingZoneId: zoneId,
         }),
       });
@@ -143,27 +160,69 @@ export default function CartDrawer({
 
               <div className="mt-6 border-t border-line pt-4">
                 <p className="mb-2.5 flex items-center gap-1.5 text-sm font-medium text-ink">
-                  <MapPin size={15} className="text-gold-dark" /> Entrega
+                  <MapPin size={15} className="text-gold-dark" /> Dirección de entrega
                 </p>
-                <select
-                  value={zoneId}
-                  onChange={(e) => setZoneId(e.target.value)}
-                  className="mb-2 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
-                >
-                  <option value="">Selecciona tu zona de reparto...</option>
-                  {shippingZones.map((z) => (
-                    <option key={z.id} value={z.id}>
-                      {z.name} — {z.price === 0 ? "Gratis" : formatPrice(z.price)}
-                    </option>
-                  ))}
-                </select>
-                <textarea
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Dirección completa: calle, número, referencia, distrito"
-                  rows={2}
-                  className="w-full resize-none rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    value={address.street}
+                    onChange={(e) => updateField("street", e.target.value)}
+                    placeholder="Calle / Av."
+                    className="col-span-2 rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                  <input
+                    value={address.number}
+                    onChange={(e) => updateField("number", e.target.value)}
+                    placeholder="Número"
+                    className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                </div>
+                <input
+                  value={address.unit}
+                  onChange={(e) => updateField("unit", e.target.value)}
+                  placeholder="Interior / Depto. (opcional)"
+                  className="mt-2 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
                 />
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  <input
+                    value={address.district}
+                    onChange={(e) => updateField("district", e.target.value)}
+                    placeholder="Distrito"
+                    className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                  <input
+                    value={address.city}
+                    onChange={(e) => updateField("city", e.target.value)}
+                    placeholder="Ciudad"
+                    className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                  <input
+                    value={address.region}
+                    onChange={(e) => updateField("region", e.target.value)}
+                    placeholder="Departamento"
+                    className="rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                </div>
+
+                {!withinLima && addressComplete ? (
+                  <p className="mt-3 rounded-lg bg-blush px-3 py-2.5 text-xs leading-relaxed text-ink">
+                    Por ahora los envíos fuera de Lima se coordinan directo por WhatsApp
+                    (tarifa según destino). No se puede pagar en línea para esta dirección.
+                  </p>
+                ) : (
+                  <select
+                    value={zoneId}
+                    onChange={(e) => setZoneId(e.target.value)}
+                    className="mt-3 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gold"
+                  >
+                    <option value="">Selecciona tu zona de reparto...</option>
+                    {shippingZones.map((z) => (
+                      <option key={z.id} value={z.id}>
+                        {z.name} — {z.price === 0 ? "Gratis" : formatPrice(z.price)}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
             </>
           )}
@@ -176,13 +235,17 @@ export default function CartDrawer({
                 <span>Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
-              <div className="flex items-center justify-between text-sm text-ink-soft">
-                <span>Envío{zone ? ` (${zone.name.split(",")[0]})` : ""}</span>
-                <span>{zoneId ? formatPrice(shipping) : "—"}</span>
-              </div>
+              {withinLima && (
+                <div className="flex items-center justify-between text-sm text-ink-soft">
+                  <span>Envío{zone ? ` (${zone.name.split(",")[0]})` : ""}</span>
+                  <span>{zoneId ? formatPrice(shipping) : "—"}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between pt-1">
                 <span className="text-sm font-medium text-ink">Total</span>
-                <span className="font-display text-lg">{formatPrice(total)}</span>
+                <span className="font-display text-lg">
+                  {withinLima ? formatPrice(total) : formatPrice(subtotal)}
+                </span>
               </div>
             </div>
 
@@ -203,17 +266,26 @@ export default function CartDrawer({
 
             {error && <p className="mb-2 text-xs text-terracotta">{error}</p>}
 
-            <button
-              onClick={handleMercadoPago}
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-ivory shadow transition hover:bg-ink/90 active:scale-[0.98] disabled:opacity-60"
-            >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
-              Pagar en línea con Mercado Pago
-            </button>
-            <p className="mt-1.5 text-center text-[11px] text-ink-soft">
-              Se agrega un pequeño cargo por procesamiento de pago, visible antes de confirmar.
-            </p>
+            {withinLima && (
+              <>
+                <button
+                  onClick={handleMercadoPago}
+                  disabled={loading}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-ivory shadow transition hover:bg-ink/90 active:scale-[0.98] disabled:opacity-60"
+                >
+                  {loading ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <CreditCard size={16} />
+                  )}
+                  Pagar en línea con Mercado Pago
+                </button>
+                <p className="mt-1.5 text-center text-[11px] text-ink-soft">
+                  Se agrega un pequeño cargo por procesamiento de pago, visible antes de
+                  confirmar.
+                </p>
+              </>
+            )}
 
             <a
               href={buildWhatsAppLink(
@@ -221,12 +293,18 @@ export default function CartDrawer({
                 cartOrderMessage(
                   items,
                   subtotal,
-                  zone ? { zoneName: zone.name, zonePrice: zone.price, address } : undefined
+                  zone
+                    ? { zoneName: zone.name, zonePrice: zone.price, address: formattedAddress }
+                    : addressComplete
+                      ? { zoneName: "", zonePrice: 0, address: formattedAddress }
+                      : undefined
                 )
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border border-line bg-white py-3 text-sm font-semibold text-ink transition hover:border-[#25D366] hover:text-[#1DA851] active:scale-[0.98]"
+              className={`flex w-full items-center justify-center gap-2 rounded-full border border-line bg-white py-3 text-sm font-semibold text-ink transition hover:border-[#25D366] hover:text-[#1DA851] active:scale-[0.98] ${
+                withinLima ? "mt-2.5" : ""
+              }`}
             >
               <MessageCircle size={16} /> Coordinar por WhatsApp (Yape / Plin)
             </a>
