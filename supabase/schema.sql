@@ -164,3 +164,21 @@ on conflict (name) do nothing;
 -- o descomenta las líneas siguientes si tu plan permite crearlo por SQL).
 -- insert into storage.buckets (id, name, public) values ('products', 'products', true)
 --   on conflict (id) do nothing;
+
+-- Permisos del bucket "products": cualquiera puede ver las fotos, pero
+-- solo el admin autenticado puede subir, reemplazar o borrar.
+drop policy if exists "public read product photos" on storage.objects;
+create policy "public read product photos" on storage.objects for select
+  using (bucket_id = 'products');
+
+drop policy if exists "admin upload product photos" on storage.objects;
+create policy "admin upload product photos" on storage.objects for insert
+  with check (bucket_id = 'products' and auth.role() = 'authenticated');
+
+drop policy if exists "admin update product photos" on storage.objects;
+create policy "admin update product photos" on storage.objects for update
+  using (bucket_id = 'products' and auth.role() = 'authenticated');
+
+drop policy if exists "admin delete product photos" on storage.objects;
+create policy "admin delete product photos" on storage.objects for delete
+  using (bucket_id = 'products' and auth.role() = 'authenticated');
