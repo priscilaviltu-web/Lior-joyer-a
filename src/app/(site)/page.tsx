@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCategories, getProducts, getSiteSettings } from "@/lib/data";
 import Hero from "@/components/home/Hero";
 import CategoryTiles from "@/components/home/CategoryTiles";
+import TypeReveal from "@/components/home/TypeReveal";
 import ProductCard from "@/components/product/ProductCard";
 
 export default async function HomePage() {
@@ -17,6 +18,7 @@ export default async function HomePage() {
     <>
       <Hero settings={settings} />
       <CategoryTiles categories={categories} />
+      <TypeReveal />
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="mb-8 flex items-end justify-between">
